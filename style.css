@@ -1,0 +1,432 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+header {
+    background-color: #333;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Estilos para el ícono de usuario */
+.user-icon-container {
+    position: relative;
+    cursor: pointer;
+}
+
+.user-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+.user-icon:hover {
+    transform: scale(1.1);
+}
+
+.user-menu {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 200px;
+    display: none;
+    z-index: 1002;
+    overflow: hidden;
+}
+
+.user-menu.active {
+    display: block;
+}
+
+.user-info {
+    padding: 15px;
+    background-color: #f5f5f5;
+    border-bottom: 1px solid #eee;
+}
+
+.user-info span {
+    font-weight: bold;
+    color: #333;
+}
+
+.user-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.user-menu li {
+    border-bottom: 1px solid #eee;
+}
+
+.user-menu li:last-child {
+    border-bottom: none;
+}
+
+.user-menu a {
+    display: block;
+    padding: 12px 15px;
+    text-decoration: none;
+    color: #333;
+    transition: background-color 0.3s;
+}
+
+.user-menu a:hover {
+    background-color: #f0f0f0;
+}
+
+/* Estilos para el modal de autenticación */
+.auth-modal {
+    max-width: 400px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+#auth-submit-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-top: 10px;
+}
+
+#auth-submit-btn:hover {
+    background-color: #45a049;
+}
+
+#auth-switch-text {
+    margin-top: 15px;
+    text-align: center;
+}
+
+#auth-switch-link {
+    color: #007bff;
+    text-decoration: none;
+}
+
+#auth-switch-link:hover {
+    text-decoration: underline;
+}
+
+/* Estilos para el ícono del carrito (ajustados) */
+.carrito-icon-container {
+    cursor: pointer;
+    position: relative;
+}
+
+.carrito-icon {
+    width: 45px;
+    height: 45px;
+}
+
+.contador-items {
+    background-color: #ff0000;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 12px;
+    position: absolute;
+    top: -5px;
+    right: -5px;
+}
+
+/* Estilo para ocultar el contador por defecto */
+.contador-items.hidden {
+    display: none;
+}
+
+/* Notificación de "Agregado al Carrito" */
+#notificacion {
+    position: fixed;
+    top: 80px;
+    right: 40px;
+    color: white;
+    padding: 12px 15px;
+    border-radius: 10px;
+    z-index: 1003; /* Alto z-index para estar sobre todo */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+#notificacion.exito {
+    background-color: #4CAF50; /* Verde */
+}
+
+#notificacion.error {
+    background-color: #f44336; /* Rojo */
+}
+
+#notificacion.mostrar {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Sección de Tours */
+#tours-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 2rem;
+}
+
+.card-tour {
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    overflow: hidden;
+    text-align: center;
+    padding: 1rem;
+    padding-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-tour img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+.card-tour h3 {
+    margin: 0.5rem 0;
+}
+
+.card-tour .precio {
+    font-size: 1.2rem;
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+.card-tour .botones {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-reservar, .btn-detalles {
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    width: 43%;
+    max-width: 200px;
+}
+
+.btn-reservar {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.btn-detalles {
+    background-color: #dadada;
+    color: #333;
+}
+
+.cantidad-selector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.cantidad-selector label {
+    font-weight: bold;
+}
+
+.cantidad-selector input {
+    width: 30px;
+    padding: 5px;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+}
+
+/* Modal de Detalles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1001;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-contenido {
+    background-color: white;
+    /* Reducir el padding superior para que la imagen toque el borde */
+    padding: 0 2rem 2rem 2rem; 
+    border-radius: 10px;
+    max-width: 600px;
+    position: relative;
+    overflow: hidden; /* Importante para el radio de borde */
+}
+
+/* NUEVOS ESTILOS PARA EL ENCABEZADO VISUAL DEL MODAL */
+.modal-header-visual {
+    position: relative;
+    height: 250px; /* Altura fija para la imagen */
+    margin: 0 -2rem 1.5rem -2rem; /* Extender la imagen a los bordes laterales del modal */
+}
+
+.modal-header-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.modal-header-visual #modal-titulo {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    padding: 10px 20px;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.5); /* Fondo semitransparente para legibilidad */
+    text-align: left;
+    font-size: 1.8rem;
+}
+
+.cerrar-modal {
+    color: white; /* Color blanco para contraste sobre la imagen */
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 1010; /* Asegurar que el botón de cierre esté encima de la imagen */
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.8); /* Sombra para mejor visibilidad */
+}
+
+/* Resto de estilos del carrito */
+.carrito-panel {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 350px;
+    height: 100%;
+    background-color: white;
+    box-shadow: -2px 0 5px rgba(0,0,0,0.5);
+    transition: right 0.3s ease-in-out;
+    /* Aumentar Z-Index para que se vea sobre el header */
+    z-index: 1001; 
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+.carrito-panel.activo {
+    right: 0;
+}
+
+#lista-carrito li {
+    list-style: none;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-eliminar {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 5px 10px;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+.total-container {
+    padding: 20px 0;
+    text-align: right;
+    border-top: 2px solid #ccc;
+    margin-top: 20px;
+}
+
+#btn-confirmar-reserva {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 70%;
+    padding: 12px;
+    margin-top: 20px;
+    margin-left: 40px;
+    background-color: #007bff; /* Color azul para que resalte */
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#btn-confirmar-reserva:hover {
+    background-color: #0056b3;
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+    #tours-container {
+        grid-template-columns: 1fr;
+    }
+    .carrito-panel {
+        width: 100%;
+        right: -100%;
+    }
+}
